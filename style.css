@@ -1,0 +1,90 @@
+/* 1. Definisikan Animasi Putaran */
+@keyframes spin {
+    from {
+        transform: rotate(0deg); /* Mulai dari putaran 0 derajat */
+    }
+    to {
+        transform: rotate(360deg); /* Berakhir di putaran penuh 360 derajat */
+    }
+}
+
+body {
+    background-color: black;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    overflow: hidden;
+}
+
+#love_container {
+    position: relative;
+    width: 350px;
+    height: 350px;
+    
+    /* 2. Terapkan Animasi Putaran ke seluruh wadah bunga */
+    animation: spin 10s linear infinite; 
+    /* spin: nama animasi
+       10s: durasi satu putaran (bisa diubah, semakin kecil semakin cepat)
+       linear: kecepatan konstan
+       infinite: berulang tanpa batas
+    */
+}
+
+/* Styling Umum untuk Setiap Kelopak */
+.petal {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    color: #ff99ff; /* Warna pink/ungu muda */
+    font-size: 16px;
+    font-weight: bold;
+    white-space: nowrap; 
+    opacity: 0.8;
+    /* Efek Glow */
+    text-shadow: 0 0 5px #ff99ff, 0 0 15px #ff99ff, 0 0 30px #ff99ff;
+
+    /* Posisi Awal dan Titik Rotasi */
+    transform: translate(-50%, -50%) translateX(100px); 
+    transform-origin: 0 0; 
+}
+
+/* Rotasi Spesifik untuk Masing-Masing Kelopak (360 derajat / 12 kelopak = 30 derajat) */
+/* Setiap kelopak diputar 30 derajat lebih jauh dari yang sebelumnya */
+/* Catatan: translate(-50%, -50%) dan translateX(100px) sudah ada di properti .petal di atas,
+   jadi di sini hanya perlu memastikan rotasi individual diterapkan. */
+.petal-1 { transform: translate(-50%, -50%) rotate(0deg) translateX(100px); }
+.petal-2 { transform: translate(-50%, -50%) rotate(30deg) translateX(100px); }
+.petal-3 { transform: translate(-50%, -50%) rotate(60deg) translateX(100px); }
+.petal-4 { transform: translate(-50%, -50%) rotate(90deg) translateX(100px); }
+.petal-5 { transform: translate(-50%, -50%) rotate(120deg) translateX(100px); }
+.petal-6 { transform: translate(-50%, -50%) rotate(150deg) translateX(100px); }
+.petal-7 { transform: translate(-50%, -50%) rotate(180deg) translateX(100px); }
+.petal-8 { transform: translate(-50%, -50%) rotate(210deg) translateX(100px); }
+.petal-9 { transform: translate(-50%, -50%) rotate(240deg) translateX(100px); }
+.petal-10 { transform: translate(-50%, -50%) rotate(270deg) translateX(100px); }
+.petal-11 { transform: translate(-50%, -50%) rotate(300deg) translateX(100px); }
+.petal-12 { transform: translate(-50%, -50%) rotate(330deg) translateX(100px); }
+
+
+/* Styling Pusat Bunga */
+#center_circle {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background-color: rgba(0, 0, 0, 0.8);
+    color: #ff99ff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 18px;
+    font-weight: bolder;
+    text-shadow: 0 0 10px #ff99ff;
+    border: 3px solid #ff99ff;
+    z-index: 10;
+}
